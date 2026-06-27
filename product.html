@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIHP · Produktet | VapeLegends</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo/logo.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #060508;
+      background-image: url('assets/img/bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #f5f0f0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shop-container {
+      max-width: 1300px;
+      width: 100%;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      width: 100%;
+      background: rgba(10, 8, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #f5f0f0;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .nav-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f7c948;
+    }
+
+    .nav-logo span {
+      color: #f7c948;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ded6ea;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #f7c948;
+      border-bottom-color: #f7c948;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      background: transparent;
+      border: 1px solid #f7c94855;
+      color: #f5f0f0;
+      padding: 0.3rem 0.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .lang-toggle:hover {
+      border-color: #f7c948;
+      background: #f7c94822;
+      transform: scale(1.05);
+    }
+
+    .nav-cart {
+      background: #1f1b2e;
+      border: 1px solid #3c3253;
+      color: #f5f0f0;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-cart:hover {
+      background: #2d2640;
+      border-color: #f7c94877;
+      transform: scale(1.05);
+    }
+
+    .nav-cart .cart-count {
+      background: #f7c948;
+      color: #0b0a0c;
+      border-radius: 40px;
+      padding: 0.05rem 0.6rem;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .nav-whatsapp {
+      background: #25d366;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #0b0a0c;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-whatsapp:hover {
+      background: #2ad16e;
+      transform: scale(1.05);
+    }
+
+    /* ===== PRODUCT PAGE TITLE ===== */
+    .page-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 2rem 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .page-title span {
+      background: #f7c948;
+      color: #0b0a0c;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+      font-size: 1rem;
+    }
+
+    .page-sub {
+      color: #a398b3;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    /* ===== FLAVOR GRID ===== */
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 1.8rem 0 3rem;
+    }
+
+    .flavor-card {
+      background: rgba(20, 17, 30, 0.9);
+      border-radius: 30px;
+      padding: 1.2rem 1.2rem 1.8rem;
+      border: 1px solid #2d2640;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: calc(var(--delay, 0) * 0.08s);
+    }
+
+    .flavor-card:nth-child(1) { --delay: 1; }
+    .flavor-card:nth-child(2) { --delay: 2; }
+    .flavor-card:nth-child(3) { --delay: 3; }
+    .flavor-card:nth-child(4) { --delay: 4; }
+    .flavor-card:nth-child(5) { --delay: 5; }
+    .flavor-card:nth-child(6) { --delay: 6; }
+    .flavor-card:nth-child(7) { --delay: 7; }
+    .flavor-card:nth-child(8) { --delay: 8; }
+    .flavor-card:nth-child(9) { --delay: 9; }
+    .flavor-card:nth-child(10) { --delay: 10; }
+
+    .flavor-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: #f7c94877;
+      box-shadow: 0 20px 40px rgba(247, 201, 72, 0.15), 0 15px 30px #00000080;
+      background: rgba(25, 21, 42, 0.95);
+    }
+
+    .flavor-image {
+      width: 100%;
+      height: 200px;
+      border-radius: 20px;
+      object-fit: contain;
+      background: #1a1728;
+      padding: 0.5rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #3a3150;
+      transition: all 0.4s ease;
+      display: block;
+    }
+
+    .flavor-card:hover .flavor-image {
+      border-color: #f7c948;
+      box-shadow: 0 0 30px rgba(247, 201, 72, 0.15);
+      transform: scale(1.02);
+    }
+
+    .flavor-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.2px;
+    }
+
+    .flavor-desc {
+      color: #b0a5c0;
+      font-size: 0.9rem;
+      margin: 0.2rem 0 1rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .flavor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.2rem;
+      border-top: 1px solid #2b243b;
+      padding-top: 0.8rem;
+    }
+
+    .flavor-price {
+      font-weight: 700;
+      color: #f7c948;
+      font-size: 1.3rem;
+    }
+
+    .btn-add-cart {
+      background: transparent;
+      border: 1px solid #f7c94855;
+      color: #f5f0f0;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-add-cart i {
+      color: #f7c948;
+    }
+
+    .btn-add-cart:hover {
+      background: #f7c94822;
+      border-color: #f7c948;
+      transform: scale(1.05);
+    }
+
+    .btn-add-cart:active {
+      transform: scale(0.95);
+    }
+
+    /* ===== FOOTER ===== */
+    .main-footer {
+      text-align: center;
+      color: #6b5f7e;
+      font-size: 0.85rem;
+      border-top: 1px solid #262035;
+      padding-top: 2rem;
+      margin-top: 1rem;
+      letter-spacing: 0.3px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .main-footer i {
+      color: #f7c948;
+      margin: 0 4px;
+      transition: all 0.3s ease;
+    }
+
+    .main-footer i:hover {
+      transform: scale(1.3);
+      color: #f7c948;
+    }
+
+    /* ===== CART SIDEBAR ===== */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 380px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #110f1a;
+      border-left: 2px solid #f7c94833;
+      padding: 2rem 1.5rem;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+      overflow-y: auto;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2d2640;
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .cart-header h2 {
+      font-weight: 700;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cart-header h2 i {
+      color: #f7c948;
+    }
+
+    .cart-close {
+      background: none;
+      border: none;
+      color: #b0a5c0;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cart-close:hover {
+      color: #f7c948;
+      transform: rotate(90deg);
+    }
+
+    .cart-items {
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #1f1b2e;
+      animation: slideInRight 0.3s ease;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+    }
+
+    .cart-item-price {
+      color: #f7c948;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #b75a5a;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .cart-item-remove:hover {
+      color: #ff7a7a;
+      transform: scale(1.2);
+    }
+
+    .cart-empty {
+      color: #6b5f7e;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .cart-total {
+      font-weight: 700;
+      font-size: 1.4rem;
+      border-top: 1px solid #2d2640;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cart-total span:last-child {
+      color: #f7c948;
+    }
+
+    .cart-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .btn-checkout {
+      background: #25d366;
+      border: none;
+      color: #0b0a0c;
+      font-weight: 700;
+      padding: 0.8rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-checkout::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+    }
+
+    .btn-checkout:hover::after {
+      left: 100%;
+    }
+
+    .btn-checkout:hover {
+      background: #2ad16e;
+      transform: scale(1.02);
+    }
+
+    .btn-clear-cart {
+      background: transparent;
+      border: 1px solid #4a3a5a;
+      color: #b0a5c0;
+      padding: 0.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-clear-cart:hover {
+      border-color: #b75a5a;
+      color: #ff7a7a;
+      transform: scale(1.02);
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 999;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .cart-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25d366;
+      color: #0b0a0c;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast i {
+      font-size: 1.2rem;
+    }
+
+    /* ===== WHATSAPP PREVIEW ===== */
+    .whatsapp-preview {
+      background: rgba(16, 14, 25, 0.85);
+      border-radius: 30px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #f7c94822;
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .whatsapp-preview h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .whatsapp-preview h3 i {
+      color: #25d366;
+      font-size: 1.8rem;
+    }
+
+    .whatsapp-preview .message-box {
+      background: rgba(37, 211, 102, 0.08);
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      font-family: 'Inter', sans-serif;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      color: #e0d8ee;
+      font-size: 0.95rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .whatsapp-preview .message-box .highlight {
+      color: #f7c948;
+      font-weight: 600;
+    }
+
+    .whatsapp-preview .message-box .emoji {
+      font-size: 1.2rem;
+    }
+
+    .whatsapp-preview .message-box .order-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .whatsapp-preview .message-box .order-total {
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 2px solid rgba(247, 201, 72, 0.3);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f7c948;
+    }
+
+    .whatsapp-preview .message-box .discount-line {
+      color: #ff6b6b;
+      font-weight: 600;
+    }
+
+    .whatsapp-preview .message-box .shipping-line {
+      color: #4ecdc4;
+      font-weight: 600;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 0.6rem 1rem;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        justify-content: center;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .page-title {
+        font-size: 1.8rem;
+      }
+      .cart-sidebar {
+        width: 100%;
+        right: -100%;
+      }
+      .toast {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+      }
+      .whatsapp-preview .message-box {
+        font-size: 0.85rem;
+      }
+      .flavor-image {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="home.html" class="nav-logo">
+      <img src="assets/logo/logo.png" alt="FIHP" />
+      FIHP<span>·</span>Crystal
+    </a>
+    <div class="nav-links">
+      <a href="home.html" data-key="nav-home">Home</a>
+      <a href="product.html" class="active" data-key="nav-products">Produktet</a>
+      <a href="home.html#about" data-key="nav-about">Rreth nesh</a>
+      <a href="home.html#contact" data-key="nav-contact">Kontakt</a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle">
+        <i class="fas fa-globe"></i> <span id="langLabel">Shqip</span>
+      </button>
+      <div class="nav-cart" id="cartToggle">
+        <i class="fas fa-shopping-cart"></i> <span data-key="nav-cart">Shporta</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <a href="https://wa.me/+381638305784?text=Hello%20FIHP!%20I%20want%20to%20order" target="_blank" class="nav-whatsapp">
+        <i class="fab fa-whatsapp"></i> <span data-key="nav-order">Porosit</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="shop-container">
+
+    <!-- ===== PAGE TITLE ===== -->
+    <div class="page-title">
+      🚀 <span data-key="page-title">Të gjitha produktet</span> <span>10 shije</span>
+    </div>
+    <div class="page-sub">
+      <i class="fas fa-star" style="color:#f7c948; margin-right:6px;"></i>
+      <span data-key="page-sub">Çdo shije €15 · Porosit 3+ dhe merr 15% zbritje</span>
+    </div>
+
+    <!-- ===== FLAVOR GRID ===== -->
+    <div class="flavor-grid" id="flavorGrid"></div>
+
+    <!-- ===== WHATSAPP PREVIEW ===== -->
+    <div class="whatsapp-preview" id="whatsappPreview">
+      <h3><i class="fab fa-whatsapp"></i> <span data-key="preview-title">Parapamje e Porosisë</span></h3>
+      <div class="message-box" id="previewMessage">
+        <div style="color: #6b5f7e; text-align: center; padding: 1rem;">
+          <i class="fas fa-shopping-cart" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;"></i>
+          <span data-key="preview-empty">Shto produkte në shportë për të parë parapamjen.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="main-footer">
+      <i class="fas fa-skull"></i> <span data-key="footer-text">18+ Vetëm · Dërgesë e Shpejtë · Avulli yt, legjenda jote.</span>
+      <br style="display:none;" class="mobile-break" />
+      <span style="display:inline-block; margin-top:6px;">© 2026 FIHP · VapeLegends</span>
+    </div>
+  </div>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2><i class="fas fa-shopping-cart"></i> <span data-key="cart-title">Shporta</span></h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" data-key="cart-empty">Shporta është bosh.</div>
+    </div>
+    <div class="cart-total">
+      <span data-key="cart-total">Totali</span>
+      <span id="cartTotalPrice">€0</span>
+    </div>
+    <div class="cart-actions">
+      <a href="#" class="btn-checkout" id="checkoutBtn"><i class="fab fa-whatsapp"></i> <span data-key="cart-checkout">Porosit në WhatsApp</span></a>
+      <button class="btn-clear-cart" id="clearCartBtn" data-key="cart-clear">Pastro Shportën</button>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage" data-key="toast-message">Porosia u dërgua në WhatsApp!</span>
+  </div>
+
+  <script>
+    (function() {
+      const WHATSAPP_NUMBER = '381638305784';
+
+      const translations = {
+        sq: {
+          'nav-home': 'Home',
+          'nav-products': 'Produktet',
+          'nav-about': 'Rreth nesh',
+          'nav-contact': 'Kontakt',
+          'nav-order': 'Porosit',
+          'nav-cart': 'Shporta',
+          'page-title': 'Të gjitha produktet',
+          'page-sub': 'Çdo shije €15 · Porosit 3+ dhe merr 15% zbritje',
+          'preview-title': 'Parapamje e Porosisë',
+          'preview-empty': 'Shto produkte në shportë për të parë parapamjen.',
+          'cart-title': 'Shporta',
+          'cart-empty': 'Shporta është bosh.',
+          'cart-total': 'Totali',
+          'cart-checkout': 'Porosit në WhatsApp',
+          'cart-clear': 'Pastro Shportën',
+          'toast-message': 'Porosia u dërgua në WhatsApp!',
+          'footer-text': '18+ Vetëm · Dërgesë e Shpejtë · Avulli yt, legjenda jote.'
+        },
+        en: {
+          'nav-home': 'Home',
+          'nav-products': 'Products',
+          'nav-about': 'About Us',
+          'nav-contact': 'Contact',
+          'nav-order': 'Order',
+          'nav-cart': 'Cart',
+          'page-title': 'All Products',
+          'page-sub': 'Each flavor €15 · Order 3+ and get 15% off',
+          'preview-title': 'Order Preview',
+          'preview-empty': 'Add items to your cart to see the preview.',
+          'cart-title': 'Cart',
+          'cart-empty': 'Your cart is empty.',
+          'cart-total': 'Total',
+          'cart-checkout': 'Order on WhatsApp',
+          'cart-clear': 'Clear Cart',
+          'toast-message': 'Order sent to WhatsApp!',
+          'footer-text': '18+ Only · Fast Delivery · Your vapor, your legend.'
+        }
+      };
+
+      const flavors = [
+        { name: "Cherry", desc: "Qershi e ëmbël, e pjekur me një nxjerrje të butë.", icon: "🍒", img: "assets/img/1.png" },
+        { name: "Strawberry Watermelon", desc: "Luleshtrydhe e shijshme e përzier me shalqi të pjekur.", icon: "🍓🍉", img: "assets/img/2.png" },
+        { name: "Grape Ice", desc: "Rrush i ftohtë, i akullt me një përfundim freskues.", icon: "🍇❄️", img: "assets/img/3.png" },
+        { name: "Peach Mango Pineapple", desc: "Trio tropikale pjeshke, mango dhe ananas.", icon: "🍑🥭🍍", img: "assets/img/4.png" },
+        { name: "Lush Ice", desc: "Shalqi klasik me mentol — i freskët dhe i ftohtë.", icon: "🍉🧊", img: "assets/img/5.png" },
+        { name: "Mixed Berries", desc: "Një shpërthim i fortë i manave të egra të përziera.", icon: "🫐🍓", img: "assets/img/6.png" },
+        { name: "Blueberry Raspberry", desc: "Mjedër e thartë me boronicë të ëmbël.", icon: "🫐🍇", img: "assets/img/7.png" },
+        { name: "Strawberry Kiwi", desc: "Luleshtrydhe e ndritshme me kivi të thartë.", icon: "🍓🥝", img: "assets/img/8.png" },
+        { name: "Watermelon Bubblegum", desc: "Shalqi i freskët me një kthesë çamçakëzi lozonjare.", icon: "🍉🍬", img: "assets/img/9.png" },
+        { name: "Kiwi Passion Fruit Guava", desc: "Përzierje ekzotike kivi, fruta pasioni dhe guava.", icon: "🥝🍈", img: "assets/img/10.png" }
+      ];
+
+      const grid = document.getElementById('flavorGrid');
+      const cartItemsContainer = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotalPrice');
+      const cartCount = document.getElementById('cartCount');
+      const cartToggle = document.getElementById('cartToggle');
+      const cartSidebar = document.getElementById('cartSidebar');
+      const cartOverlay = document.getElementById('cartOverlay');
+      const cartClose = document.getElementById('cartClose');
+      const clearCartBtn = document.getElementById('clearCartBtn');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      const previewMessage = document.getElementById('previewMessage');
+
+      let cart = [];
+      let currentLang = 'sq';
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+        document.querySelectorAll('[data-key]').forEach(el => {
+          const key = el.getAttribute('data-key');
+          if (t[key]) el.textContent = t[key];
+        });
+        document.getElementById('langLabel').textContent = lang === 'sq' ? 'Shqip' : 'English';
+        localStorage.setItem('preferredLanguage', lang);
+        // Re-render flavor cards to update button text
+        renderFlavors();
+        updatePreview();
+      }
+
+      // Toggle language
+      document.getElementById('langToggle').addEventListener('click', function() {
+        const newLang = currentLang === 'sq' ? 'en' : 'sq';
+        setLanguage(newLang);
+      });
+
+      // Load saved language preference
+      const savedLang = localStorage.getItem('preferredLanguage');
+      if (savedLang && translations[savedLang]) {
+        setLanguage(savedLang);
+      } else {
+        setLanguage('sq');
+      }
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      function generateWhatsAppMessage() {
+        if (cart.length === 0) {
+          return {
+            text: 'Hello FIHP! I want to order:',
+            preview: `<div style="color: #6b5f7e; text-align: center; padding: 1rem;"><i class="fas fa-shopping-cart" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;"></i>${currentLang === 'sq' ? 'Shto produkte në shportë për të parë parapamjen.' : 'Add items to your cart to see the preview.'}</div>`
+          };
+        }
+
+        let text = currentLang === 'sq' ? 'Hello FIHP! 🎉 Dua të porosis:\n\n' : 'Hello FIHP! 🎉 I want to order:\n\n';
+        let previewHtml = `<div style="margin-bottom: 0.5rem; color: #25d366; font-weight: 700;">📱 ${currentLang === 'sq' ? 'Porosia në WhatsApp' : 'Order on WhatsApp'}</div>\n`;
+        previewHtml += '<div style="border-left: 3px solid #25d366; padding-left: 1rem; margin-bottom: 0.8rem;">\n';
+
+        cart.forEach((item) => {
+          const emoji = item.icon || '🛒';
+          text += `${emoji} ${item.name} × ${item.quantity} (€15 ${currentLang === 'sq' ? 'secili' : 'each'})\n`;
+          previewHtml += `<div class="order-line"><span class="emoji">${emoji}</span> <strong>${item.name}</strong> × <span class="highlight">${item.quantity}</span> <span style="color: #8a7ea0;">(€15 ${currentLang === 'sq' ? 'secili' : 'each'})</span></div>\n`;
+        });
+
+        const total = getTotalPrice();
+        const totalItems = getTotalItems();
+
+        text += `\n${currentLang === 'sq' ? 'Totali' : 'Total'}: €${total}`;
+        previewHtml += `</div>\n<div class="order-total">💰 ${currentLang === 'sq' ? 'Totali' : 'Total'}: €${total}</div>\n`;
+
+        if (totalItems >= 3) {
+          const discount = Math.round(total * 0.15);
+          const discounted = total - discount;
+          text += `\n🔥 ${currentLang === 'sq' ? '15% zbritje bundle' : '15% bundle discount'}: -€${discount} → €${discounted}`;
+          previewHtml += `<div class="discount-line">🔥 ${currentLang === 'sq' ? '15% zbritje bundle' : '15% bundle discount'}: -€${discount} → €${discounted}</div>\n`;
+        }
+
+        if (total >= 45) {
+          text += `\n🚚 ${currentLang === 'sq' ? 'Transport falas i aplikuar!' : 'Free shipping applied!'}`;
+          previewHtml += `<div class="shipping-line">🚚 ${currentLang === 'sq' ? 'Transport falas i aplikuar!' : 'Free shipping applied!'}</div>\n`;
+        }
+
+        text += `\n\n${currentLang === 'sq' ? 'Faleminderit! 🙌' : 'Thank you! 🙌'}`;
+        previewHtml += `<div style="margin-top: 0.8rem; color: #6b5f7e; font-size: 0.85rem;">${currentLang === 'sq' ? '🙌 Faleminderit për porosinë!' : '🙌 Thank you for your order!'}</div>\n`;
+
+        return { text, preview: previewHtml };
+      }
+
+      function renderFlavors() {
+        let html = '';
+        const addText = currentLang === 'sq' ? 'Shto' : 'Add';
+        flavors.forEach((f, index) => {
+          html += `
+            <div class="flavor-card" data-index="${index}">
+              <img src="${f.img}" alt="${f.name}" class="flavor-image" loading="lazy" onerror="this.style.display='none'" />
+              <div class="flavor-name">${f.icon} ${f.name}</div>
+              <div class="flavor-desc">${f.desc}</div>
+              <div class="flavor-footer">
+                <span class="flavor-price">€15</span>
+                <button class="btn-add-cart" data-flavor="${index}">
+                  <i class="fas fa-plus-circle"></i> ${addText}
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        grid.innerHTML = html;
+
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const idx = parseInt(this.dataset.flavor);
+            addToCart(idx);
+            showToast(`${currentLang === 'sq' ? '✅' : '✅'} ${flavors[idx].name} ${currentLang === 'sq' ? 'u shtua në shportë!' : 'added to cart!'}`);
+          });
+        });
+      }
+
+      function addToCart(index) {
+        const flavor = flavors[index];
+        const existing = cart.find(item => item.index === index);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ ...flavor, index, quantity: 1 });
+        }
+        updateCartUI();
+        openCart();
+      }
+
+      function removeFromCart(index) {
+        const item = cart.find(item => item.index === index);
+        cart = cart.filter(item => item.index !== index);
+        updateCartUI();
+        if (item) {
+          showToast(`${currentLang === 'sq' ? '❌' : '❌'} ${item.name} ${currentLang === 'sq' ? 'u hoq nga shporta.' : 'removed from cart.'}`);
+        }
+      }
+
+      function clearCart() {
+        if (cart.length > 0) {
+          cart = [];
+          updateCartUI();
+          showToast(`${currentLang === 'sq' ? '🗑️ Shporta u pastrua.' : '🗑️ Cart cleared.'}`);
+        }
+      }
+
+      function getTotalItems() {
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function getTotalPrice() {
+        return cart.reduce((sum, item) => sum + (item.quantity * 15), 0);
+      }
+
+      function updateCartUI() {
+        const totalItems = getTotalItems();
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `<div class="cart-empty">${currentLang === 'sq' ? '🛒 Shporta është bosh.' : '🛒 Your cart is empty.'}</div>`;
+        } else {
+          let html = '';
+          cart.forEach(item => {
+            html += `
+              <div class="cart-item">
+                <div class="cart-item-info">
+                  <span class="cart-item-name">${item.icon} ${item.name}</span>
+                  <span class="cart-item-price">€15 × ${item.quantity}</span>
+                </div>
+                <button class="cart-item-remove" data-index="${item.index}"><i class="fas fa-trash-alt"></i></button>
+              </div>
+            `;
+          });
+          cartItemsContainer.innerHTML = html;
+          document.querySelectorAll('.cart-item-remove').forEach(btn => {
+            btn.addEventListener('click', function() {
+              const idx = parseInt(this.dataset.index);
+              removeFromCart(idx);
+            });
+          });
+        }
+
+        cartTotal.textContent = `€${getTotalPrice()}`;
+        updateCheckoutLink();
+        updatePreview();
+      }
+
+      function updatePreview() {
+        const result = generateWhatsAppMessage();
+        previewMessage.innerHTML = result.preview;
+      }
+
+      function updateCheckoutLink() {
+        if (cart.length === 0) {
+          checkoutBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20FIHP!%20I%20want%20to%20order.`;
+          return;
+        }
+        const result = generateWhatsAppMessage();
+        checkoutBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(result.text)}`;
+      }
+
+      checkoutBtn.addEventListener('click', function(e) {
+        if (cart.length === 0) {
+          e.preventDefault();
+          showToast(`${currentLang === 'sq' ? '🛒 Shporta është bosh! Shto disa shije fillimisht.' : '🛒 Your cart is empty! Add some flavors first.'}`);
+          return;
+        }
+        showToast(`${currentLang === 'sq' ? '📱 Duke hapur WhatsApp me porosinë tënde...' : '📱 Opening WhatsApp with your order...'}`);
+      });
+
+      function openCart() {
+        cartSidebar.classList.add('open');
+        cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        cartSidebar.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      cartToggle.addEventListener('click', openCart);
+      cartClose.addEventListener('click', closeCart);
+      cartOverlay.addEventListener('click', closeCart);
+      clearCartBtn.addEventListener('click', clearCart);
+
+      renderFlavors();
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>

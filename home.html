@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIHP · Crystal Promax | VapeLegends</title>
+  <!-- Font Awesome Icons & Google Font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo/logo.png" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #060508;
+      background-image: url('assets/img/bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #f5f0f0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shop-container {
+      max-width: 1300px;
+      width: 100%;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(247, 201, 72, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(247, 201, 72, 0.6); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      width: 100%;
+      background: rgba(10, 8, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #f5f0f0;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .nav-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f7c948;
+    }
+
+    .nav-logo span { color: #f7c948; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #ded6ea;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #f7c948;
+      border-bottom-color: #f7c948;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lang-toggle {
+      background: transparent;
+      border: 1px solid #f7c94855;
+      color: #f5f0f0;
+      padding: 0.3rem 0.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .lang-toggle:hover {
+      border-color: #f7c948;
+      background: #f7c94822;
+      transform: scale(1.05);
+    }
+
+    .nav-whatsapp {
+      background: #25d366;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #0b0a0c;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-whatsapp:hover {
+      background: #2ad16e;
+      transform: scale(1.05);
+    }
+
+    /* ===== HERO ===== */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(26, 22, 37, 0.92), rgba(17, 15, 26, 0.92));
+      border-radius: 40px;
+      padding: 2.5rem 2.5rem 3rem;
+      margin: 2rem 0 2.5rem;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 1s ease-out;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-card:hover {
+      border-color: #f7c94855;
+      box-shadow: 0 25px 50px rgba(247, 201, 72, 0.1);
+    }
+
+    .hero-badge {
+      background: #f7c948;
+      color: #0b0a0c;
+      font-weight: 800;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      display: inline-block;
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #f7c948, #f3b33d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 3s infinite;
+    }
+
+    .hero-sub {
+      font-size: 1.3rem;
+      color: #bcb2cc;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-primary {
+      background: #f7c948;
+      color: #0b0a0c;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #f3b33d;
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(247, 201, 72, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #f5f0f0;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid #f7c94855;
+    }
+
+    .btn-secondary:hover {
+      border-color: #f7c948;
+      background: #f7c94822;
+      transform: scale(1.05);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .stat-item:hover { transform: scale(1.05); }
+
+    .stat-number {
+      font-weight: 800;
+      font-size: 2.2rem;
+      color: #f7c948;
+    }
+
+    .stat-label {
+      color: #aea3c0;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* ===== COUNTER SECTION ===== */
+    .counter-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      background: rgba(20, 17, 30, 0.7);
+      border-radius: 30px;
+      padding: 2.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      border: 1px solid #2d2640;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .counter-section:hover {
+      border-color: #f7c94877;
+      box-shadow: 0 0 30px rgba(247, 201, 72, 0.05);
+    }
+
+    .counter-item .counter-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #f7c948;
+      display: block;
+    }
+
+    .counter-item .counter-label {
+      color: #aea3c0;
+      font-size: 0.95rem;
+    }
+
+    /* ===== PROMO BANNER ===== */
+    .promo-banner {
+      background: linear-gradient(145deg, rgba(247, 201, 72, 0.12), rgba(247, 201, 72, 0.04));
+      border-radius: 30px;
+      padding: 1.8rem 2rem;
+      margin: 1.5rem 0 2.5rem;
+      border: 1px solid #f7c94833;
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .promo-banner:hover {
+      border-color: #f7c94877;
+      box-shadow: 0 0 40px rgba(247, 201, 72, 0.08);
+    }
+
+    .promo-banner .promo-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-banner h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #f7c948;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-banner p {
+      color: #bcb2cc;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.6;
+    }
+
+    .promo-banner .promo-highlight {
+      color: #f7c948;
+      font-weight: 700;
+    }
+
+    .promo-banner .promo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f7c948;
+      color: #0b0a0c;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+    }
+
+    .promo-banner .promo-cta:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(247, 201, 72, 0.3);
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    .video-section {
+      background: linear-gradient(145deg, rgba(16, 14, 25, 0.9), rgba(26, 22, 37, 0.85));
+      border-radius: 40px;
+      padding: 2.5rem 2rem;
+      margin: 2rem 0 2.5rem;
+      border: 1px solid #f7c94822;
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.4s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-section::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #f7c94822, transparent, #f7c94822, transparent);
+      background-size: 400% 400%;
+      border-radius: 42px;
+      z-index: -1;
+      animation: shimmer 4s ease-in-out infinite;
+    }
+
+    .video-section:hover {
+      border-color: #f7c94877;
+      box-shadow: 0 0 50px rgba(247, 201, 72, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .video-section .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-section .video-header .icon-pulse {
+      display: inline-block;
+      animation: pulse 2s infinite;
+      font-size: 2rem;
+    }
+
+    .video-section h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f7c948, #f3b33d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .video-section .video-sub {
+      color: #aea3c0;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 2px solid #f7c94833;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .video-wrapper:hover {
+      border-color: #f7c94877;
+      box-shadow: 0 15px 60px rgba(247, 201, 72, 0.15);
+      transform: scale(1.01);
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      border: none;
+      background: #0a0812;
+    }
+
+    .video-wrapper .play-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 18px;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .video-wrapper .play-overlay:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .video-wrapper .play-overlay .play-btn {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(247, 201, 72, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #0b0a0c;
+      transition: all 0.4s ease;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 40px rgba(247, 201, 72, 0.4);
+    }
+
+    .video-wrapper .play-overlay .play-btn:hover {
+      transform: scale(1.15);
+      background: #f7c948;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0 2.5rem;
+    }
+
+    .feature-card {
+      background: rgba(20, 17, 30, 0.85);
+      border-radius: 30px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #2d2640;
+      transition: all 0.4s ease;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: calc(var(--delay, 0) * 0.1s);
+    }
+
+    .feature-card:nth-child(1) { --delay: 1; }
+    .feature-card:nth-child(2) { --delay: 2; }
+    .feature-card:nth-child(3) { --delay: 3; }
+    .feature-card:nth-child(4) { --delay: 4; }
+
+    .feature-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: #f7c94877;
+      box-shadow: 0 20px 40px rgba(247, 201, 72, 0.1);
+      background: rgba(25, 21, 42, 0.95);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: #b0a5c0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-section {
+      background: rgba(16, 14, 25, 0.85);
+      border-radius: 40px;
+      padding: 2.5rem 2rem;
+      margin: 2rem 0 2.5rem;
+      border: 1px solid #f7c94822;
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .testimonials-section:hover {
+      border-color: #f7c94855;
+    }
+
+    .testimonials-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: rgba(31, 27, 46, 0.6);
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid #2d2640;
+      transition: all 0.4s ease;
+      text-align: left;
+    }
+
+    .testimonial-card:hover {
+      border-color: #f7c94877;
+      background: rgba(31, 27, 46, 0.9);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(247, 201, 72, 0.1);
+    }
+
+    .testimonial-card .stars {
+      color: #f7c948;
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial-card .quote {
+      color: #e0d8ee;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial-card .author {
+      color: #aea3c0;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section {
+      background: rgba(16, 14, 25, 0.85);
+      border-radius: 40px;
+      padding: 3rem 2.5rem;
+      margin: 2rem 0 2.5rem;
+      border: 1px solid #f7c94822;
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .about-section:hover {
+      border-color: #f7c94855;
+    }
+
+    .about-section h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-section .subtitle {
+      color: #a398b3;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-item {
+      background: rgba(31, 27, 46, 0.6);
+      border-radius: 20px;
+      padding: 1.5rem 1rem;
+      border: 1px solid #2d2640;
+      transition: all 0.4s ease;
+    }
+
+    .about-item:hover {
+      border-color: #f7c94877;
+      background: rgba(31, 27, 46, 0.9);
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(247, 201, 72, 0.1);
+    }
+
+    .about-item .icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.6rem;
+      transition: all 0.3s ease;
+    }
+
+    .about-item:hover .icon {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .about-item h4 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .about-item p {
+      color: #b0a5c0;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(145deg, rgba(247, 201, 72, 0.08), rgba(247, 201, 72, 0.02));
+      border-radius: 40px;
+      padding: 3rem 2rem;
+      margin: 2rem 0 2.5rem;
+      border: 1px solid #f7c94833;
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    .cta-section:hover {
+      border-color: #f7c94877;
+      box-shadow: 0 0 40px rgba(247, 201, 72, 0.05);
+    }
+
+    .cta-section h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-section p {
+      color: #b0a5c0;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.8rem;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-whatsapp-large {
+      background: #25d366;
+      border: none;
+      color: #0b0a0c;
+      font-weight: 700;
+      padding: 0.9rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-whatsapp-large::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+    }
+
+    .btn-whatsapp-large:hover::after {
+      left: 100%;
+    }
+
+    .btn-whatsapp-large:hover {
+      background: #2ad16e;
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px #25d36655;
+    }
+
+    /* ===== FOOTER ===== */
+    .main-footer {
+      text-align: center;
+      color: #6b5f7e;
+      font-size: 0.85rem;
+      border-top: 1px solid #262035;
+      padding-top: 2rem;
+      margin-top: 1rem;
+      letter-spacing: 0.3px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .main-footer i {
+      color: #f7c948;
+      margin: 0 4px;
+      transition: all 0.3s ease;
+    }
+
+    .main-footer i:hover {
+      transform: scale(1.3);
+      color: #f7c948;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 0.6rem 1rem;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        justify-content: center;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .hero-sub {
+        font-size: 1.05rem;
+        padding: 0 0.5rem;
+      }
+      .hero-stats {
+        gap: 1.5rem;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+      }
+      .about-section {
+        padding: 2rem 1.5rem;
+      }
+      .about-section h2 {
+        font-size: 1.8rem;
+      }
+      .cta-section h2 {
+        font-size: 1.8rem;
+      }
+      .features-section {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+      }
+      .promo-banner h3 {
+        font-size: 1.4rem;
+      }
+      .promo-banner p {
+        font-size: 0.95rem;
+      }
+      .counter-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+      .counter-item .counter-number {
+        font-size: 2rem;
+      }
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .video-section {
+        padding: 1.5rem 1rem;
+      }
+      .video-section h2 {
+        font-size: 1.4rem;
+      }
+      .video-section .video-header .icon-pulse {
+        font-size: 1.5rem;
+      }
+      .video-wrapper .play-overlay .play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="home.html" class="nav-logo">
+      <img src="assets/logo/logo.png" alt="FIHP" />
+      FIHP<span>·</span>Crystal
+    </a>
+    <div class="nav-links">
+      <a href="home.html" class="active" data-key="nav-home">Home</a>
+      <a href="product.html" data-key="nav-products">Produktet</a>
+      <a href="#about" data-key="nav-about">Rreth nesh</a>
+      <a href="#contact" data-key="nav-contact">Kontakt</a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle">
+        <i class="fas fa-globe"></i> <span id="langLabel">Shqip</span>
+      </button>
+      <a href="https://wa.me/+381638305784?text=Hello%20FIHP!%20I%20want%20to%20order" target="_blank" class="nav-whatsapp">
+        <i class="fab fa-whatsapp"></i> <span data-key="nav-order">Porosit</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="shop-container">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-card">
+      <div class="hero-badge"><i class="fas fa-bolt" style="margin-right:6px;"></i> <span data-key="hero-badge">Premium Vape Experience</span></div>
+      <div class="hero-title">FIHP <span>Crystal</span><br />Promax</div>
+      <div class="hero-sub">
+        <i class="fas fa-battery-three-quarters" style="color:#f7c948; margin-right:6px;"></i>
+        <span data-key="hero-desc">Rimbushëse · Ekran LCD · Type-C · 10 shije premium</span>
+      </div>
+      <div class="hero-cta">
+        <a href="product.html" class="btn-primary" data-key="hero-btn-products">
+          <i class="fas fa-eye"></i> Shiko Produktet
+        </a>
+        <a href="https://wa.me/+381638305784?text=Hello%20FIHP!%20I%20want%20to%20order" target="_blank" class="btn-secondary" data-key="hero-btn-order">
+          <i class="fab fa-whatsapp"></i> Porosit Tani
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-number">12k</span><span class="stat-label" data-key="stat-puffs">Puffs</span></div>
+        <div class="stat-item"><span class="stat-number">650</span><span class="stat-label" data-key="stat-mah">mAh</span></div>
+        <div class="stat-item"><span class="stat-number">10</span><span class="stat-label" data-key="stat-flavors">Shije</span></div>
+        <div class="stat-item"><span class="stat-number">€15</span><span class="stat-label" data-key="stat-price">Çmimi</span></div>
+      </div>
+    </section>
+
+    <!-- ===== COUNTER SECTION ===== -->
+    <section class="counter-section" id="counterSection">
+      <div class="counter-item">
+        <span class="counter-number" id="customerCount">0</span>
+        <span class="counter-label" data-key="counter-customers">Klientë të kënaqur</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="orderCount">0</span>
+        <span class="counter-label" data-key="counter-orders">Porosi të përfunduara</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="ratingCount">0</span>
+        <span class="counter-label" data-key="counter-rating">Vlerësim 5 yje</span>
+      </div>
+    </section>
+
+    <!-- ===== PROMO BANNER ===== -->
+    <section class="promo-banner">
+      <span class="promo-icon">🔥</span>
+      <h3 data-key="promo-title">Oferta e Muajit!</h3>
+      <p data-key="promo-desc">
+        <span class="promo-highlight">Blej 3+ shije</span> dhe merr <span class="promo-highlight">15% zbritje</span> në të gjithë porosinë!<br />
+        Porosit tani dhe shijo <span class="promo-highlight">transport falas</span> për porosi mbi €45.
+        <br /><br />
+        <strong>🎁 Bonus: Çdo porosi e 5-të merr një shije <span style="color:#f7c948;">FALAS</span>!</strong>
+      </p>
+      <a href="product.html" class="promo-cta" data-key="promo-btn">
+        <i class="fas fa-shopping-bag"></i> Shiko Ofertat
+      </a>
+    </section>
+
+    <!-- ===== VIDEO SECTION ===== -->
+    <section class="video-section">
+      <div class="video-header">
+        <span class="icon-pulse">🎬</span>
+        <h2 data-key="video-title">Shiko FIHP Crystal në aksion</h2>
+      </div>
+      <p class="video-sub" data-key="video-sub">Zbuloni përvojën premium të avullit me FIHP Crystal Promax</p>
+      <div class="video-wrapper">
+        <video controls autoplay muted loop playsinline>
+          <source src="assets/video/pika-d4a896a7-9a8b-4545-989e-a614bdabd396.mp4" type="video/mp4">
+          Shfletuesi yt nuk e mbështet videon.
+        </video>
+        <div class="play-overlay" onclick="this.style.display='none'; this.nextElementSibling.play();">
+          <div class="play-btn">
+            <i class="fas fa-play"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features-section">
+      <div class="feature-card">
+        <span class="feature-icon">🔋</span>
+        <h3 data-key="feature1-title">Bateri 650mAh</h3>
+        <p data-key="feature1-desc">Rimbushëse me port Type-C për përdorim të gjatë dhe të qëndrueshëm.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <h3 data-key="feature2-title">Ekran LCD</h3>
+        <p data-key="feature2-desc">Tregon nivelin e baterisë dhe puffs për kontroll të plotë.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🍇</span>
+        <h3 data-key="feature3-title">10 Shije Premium</h3>
+        <p data-key="feature3-desc">Nga frutat tropikale te mentoli i ftohtë — diçka për çdo shije.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚚</span>
+        <h3 data-key="feature4-title">Dërgesë e Shpejtë</h3>
+        <p data-key="feature4-desc">Dorëzojmë brenda 24 orëve në çdo qytet të Kosovës.</p>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials-section">
+      <h2 data-key="testimonials-title">💬 Klientët tanë thonë</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="quote" data-key="testimonial1">"Produkti është fantastik! 12,000 puffs janë të mjaftueshme për një muaj të tërë. E rekomandoj pa rezervë!"</p>
+          <span class="author">- Ariana K.</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="quote" data-key="testimonial2">"Shijet janë të jashtëzakonshme, veçanërisht Strawberry Watermelon. Dërgesa ishte super e shpejtë!"</p>
+          <span class="author">- Fatmir S.</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="quote" data-key="testimonial3">"FIHP Crystal është vape-i më i mirë që kam provuar. Bateria zgjat shumë dhe ekrani LCD është shumë i dobishëm."</p>
+          <span class="author">- Genta R.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about-section" id="about">
+      <h2><span data-key="about-title">Pse</span> <span style="color:#f7c948;">FIHP Crystal</span>?</h2>
+      <p class="subtitle" data-key="about-sub">
+        Ne sjellim përvojën më të mirë të avullit me produktet më cilësore në treg.
+        FIHP Crystal Promax është dizajnuar për ata që kërkojnë performancë dhe stil.
+      </p>
+      <div class="about-grid">
+        <div class="about-item">
+          <span class="icon">✅</span>
+          <h4 data-key="about1-title">100% Origjinal</h4>
+          <p data-key="about1-desc">Produkte autentike nga markat më të besuara në botë.</p>
+        </div>
+        <div class="about-item">
+          <span class="icon">🔒</span>
+          <h4 data-key="about2-title">Pagesë e Sigurt</h4>
+          <p data-key="about2-desc">Paguaj në dorëzim ose online, pa asnjë shqetësim.</p>
+        </div>
+        <div class="about-item">
+          <span class="icon">💬</span>
+          <h4 data-key="about3-title">Mbështetje 7/7</h4>
+          <p data-key="about3-desc">Ekipi ynë është gjithmonë i gatshëm të të ndihmojë.</p>
+        </div>
+        <div class="about-item">
+          <span class="icon">⭐</span>
+          <h4 data-key="about4-title">Cilësi Premium</h4>
+          <p data-key="about4-desc">Materiale të nivelit të lartë për një përvojë të jashtëzakonshme.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section" id="contact">
+      <h2 data-key="cta-title">Gati të fillosh?</h2>
+      <p data-key="cta-desc">
+        Na shkruaj në WhatsApp dhe porosit FIHP Crystal Promax sot.
+        Dërgesë e shpejtë dhe çmime të përballueshme!
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/+381638305784?text=Hello%20FIHP!%20I%20want%20to%20order%20FIHP%20Crystal%20Promax" target="_blank" class="btn-whatsapp-large" data-key="cta-btn-whatsapp">
+          <i class="fab fa-whatsapp"></i> Porosit në WhatsApp
+        </a>
+        <a href="product.html" class="btn-primary" style="background:transparent; border:1px solid #f7c94855; color:#f5f0f0;" data-key="cta-btn-products">
+          <i class="fas fa-th-list"></i> Shiko të Gjitha Produktet
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="main-footer">
+      <i class="fas fa-skull"></i> <span data-key="footer-text">18+ Vetëm · Dërgesë e Shpejtë · Avulli yt, legjenda jote.</span>
+      <br style="display:none;" class="mobile-break" />
+      <span style="display:inline-block; margin-top:6px;">© 2026 FIHP · VapeLegends</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function() {
+      // ===== TRANSLATIONS =====
+      const translations = {
+        sq: {
+          'nav-home': 'Home',
+          'nav-products': 'Produktet',
+          'nav-about': 'Rreth nesh',
+          'nav-contact': 'Kontakt',
+          'nav-order': 'Porosit',
+          'hero-badge': 'Premium Vape Experience',
+          'hero-desc': 'Rimbushëse · Ekran LCD · Type-C · 10 shije premium',
+          'hero-btn-products': 'Shiko Produktet',
+          'hero-btn-order': 'Porosit Tani',
+          'stat-puffs': 'Puffs',
+          'stat-mah': 'mAh',
+          'stat-flavors': 'Shije',
+          'stat-price': 'Çmimi',
+          'counter-customers': 'Klientë të kënaqur',
+          'counter-orders': 'Porosi të përfunduara',
+          'counter-rating': 'Vlerësim 5 yje',
+          'promo-title': 'Oferta e Muajit!',
+          'promo-desc': 'Blej 3+ shije dhe merr 15% zbritje në të gjithë porosinë! Porosit tani dhe shijo transport falas për porosi mbi €45.\n\n🎁 Bonus: Çdo porosi e 5-të merr një shije FALAS!',
+          'promo-btn': 'Shiko Ofertat',
+          'video-title': 'Shiko FIHP Crystal në aksion',
+          'video-sub': 'Zbuloni përvojën premium të avullit me FIHP Crystal Promax',
+          'testimonials-title': '💬 Klientët tanë thonë',
+          'testimonial1': '"Produkti është fantastik! 12,000 puffs janë të mjaftueshme për një muaj të tërë. E rekomandoj pa rezervë!"',
+          'testimonial2': '"Shijet janë të jashtëzakonshme, veçanërisht Strawberry Watermelon. Dërgesa ishte super e shpejtë!"',
+          'testimonial3': '"FIHP Crystal është vape-i më i mirë që kam provuar. Bateria zgjat shumë dhe ekrani LCD është shumë i dobishëm."',
+          'feature1-title': 'Bateri 650mAh',
+          'feature1-desc': 'Rimbushëse me port Type-C për përdorim të gjatë dhe të qëndrueshëm.',
+          'feature2-title': 'Ekran LCD',
+          'feature2-desc': 'Tregon nivelin e baterisë dhe puffs për kontroll të plotë.',
+          'feature3-title': '10 Shije Premium',
+          'feature3-desc': 'Nga frutat tropikale te mentoli i ftohtë — diçka për çdo shije.',
+          'feature4-title': 'Dërgesë e Shpejtë',
+          'feature4-desc': 'Dorëzojmë brenda 24 orëve në çdo qytet të Kosovës.',
+          'about-title': 'Pse',
+          'about-sub': 'Ne sjellim përvojën më të mirë të avullit me produktet më cilësore në treg. FIHP Crystal Promax është dizajnuar për ata që kërkojnë performancë dhe stil.',
+          'about1-title': '100% Origjinal',
+          'about1-desc': 'Produkte autentike nga markat më të besuara në botë.',
+          'about2-title': 'Pagesë e Sigurt',
+          'about2-desc': 'Paguaj në dorëzim ose online, pa asnjë shqetësim.',
+          'about3-title': 'Mbështetje 7/7',
+          'about3-desc': 'Ekipi ynë është gjithmonë i gatshëm të të ndihmojë.',
+          'about4-title': 'Cilësi Premium',
+          'about4-desc': 'Materiale të nivelit të lartë për një përvojë të jashtëzakonshme.',
+          'cta-title': 'Gati të fillosh?',
+          'cta-desc': 'Na shkruaj në WhatsApp dhe porosit FIHP Crystal Promax sot. Dërgesë e shpejtë dhe çmime të përballueshme!',
+          'cta-btn-whatsapp': 'Porosit në WhatsApp',
+          'cta-btn-products': 'Shiko të Gjitha Produktet',
+          'footer-text': '18+ Vetëm · Dërgesë e Shpejtë · Avulli yt, legjenda jote.'
+        },
+        en: {
+          'nav-home': 'Home',
+          'nav-products': 'Products',
+          'nav-about': 'About Us',
+          'nav-contact': 'Contact',
+          'nav-order': 'Order',
+          'hero-badge': 'Premium Vape Experience',
+          'hero-desc': 'Rechargeable · LCD Display · Type-C · 10 premium flavors',
+          'hero-btn-products': 'View Products',
+          'hero-btn-order': 'Order Now',
+          'stat-puffs': 'Puffs',
+          'stat-mah': 'mAh',
+          'stat-flavors': 'Flavors',
+          'stat-price': 'Price',
+          'counter-customers': 'Happy Customers',
+          'counter-orders': 'Completed Orders',
+          'counter-rating': '5-Star Rating',
+          'promo-title': 'Monthly Offer!',
+          'promo-desc': 'Buy 3+ flavors and get 15% off your entire order! Order now and enjoy free shipping for orders over €45.\n\n🎁 Bonus: Every 5th order gets one flavor FREE!',
+          'promo-btn': 'View Offers',
+          'video-title': 'Watch FIHP Crystal in action',
+          'video-sub': 'Discover the premium vaping experience with FIHP Crystal Promax',
+          'testimonials-title': '💬 What Our Customers Say',
+          'testimonial1': '"The product is fantastic! 12,000 puffs are enough for a whole month. I highly recommend it!"',
+          'testimonial2': '"The flavors are amazing, especially Strawberry Watermelon. The delivery was super fast!"',
+          'testimonial3': '"FIHP Crystal is the best vape I have ever tried. The battery lasts long and the LCD display is very useful."',
+          'feature1-title': '650mAh Battery',
+          'feature1-desc': 'Rechargeable with Type-C port for long and durable use.',
+          'feature2-title': 'LCD Display',
+          'feature2-desc': 'Shows battery level and puffs for full control.',
+          'feature3-title': '10 Premium Flavors',
+          'feature3-desc': 'From tropical fruits to cool menthol — something for every taste.',
+          'feature4-title': 'Fast Delivery',
+          'feature4-desc': 'We deliver within 24 hours to any city in Kosovo.',
+          'about-title': 'Why',
+          'about-sub': 'We bring the best vaping experience with the highest quality products on the market. FIHP Crystal Promax is designed for those who seek performance and style.',
+          'about1-title': '100% Original',
+          'about1-desc': 'Authentic products from the most trusted brands in the world.',
+          'about2-title': 'Secure Payment',
+          'about2-desc': 'Pay on delivery or online, without any worries.',
+          'about3-title': '24/7 Support',
+          'about3-desc': 'Our team is always ready to help you.',
+          'about4-title': 'Premium Quality',
+          'about4-desc': 'High-quality materials for an exceptional experience.',
+          'cta-title': 'Ready to start?',
+          'cta-desc': 'Message us on WhatsApp and order FIHP Crystal Promax today. Fast delivery and affordable prices!',
+          'cta-btn-whatsapp': 'Order on WhatsApp',
+          'cta-btn-products': 'View All Products',
+          'footer-text': '18+ Only · Fast Delivery · Your vapor, your legend.'
+        }
+      };
+
+      let currentLang = 'sq';
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+        document.querySelectorAll('[data-key]').forEach(el => {
+          const key = el.getAttribute('data-key');
+          if (t[key]) el.textContent = t[key];
+        });
+        document.getElementById('langLabel').textContent = lang === 'sq' ? 'Shqip' : 'English';
+        localStorage.setItem('preferredLanguage', lang);
+      }
+
+      document.getElementById('langToggle').addEventListener('click', function() {
+        const newLang = currentLang === 'sq' ? 'en' : 'sq';
+        setLanguage(newLang);
+      });
+
+      const savedLang = localStorage.getItem('preferredLanguage');
+      if (savedLang && translations[savedLang]) setLanguage(savedLang);
+
+      document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+        const text = link.href.split('?text=')[1] || 'Hello%20FIHP!%20I%20want%20to%20order';
+        link.href = `https://wa.me/381638305784?text=${text}`;
+      });
+
+      // ===== COUNTER ANIMATION =====
+      function animateCounter(element, target, duration = 2000) {
+        const startTime = performance.now();
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const current = Math.floor(progress * target);
+          element.textContent = current.toLocaleString();
+          if (progress < 1) requestAnimationFrame(update);
+          else element.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(update);
+      }
+
+      const counterSection = document.getElementById('counterSection');
+      let countersStarted = false;
+
+      function startCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        animateCounter(document.getElementById('customerCount'), 1250);
+        animateCounter(document.getElementById('orderCount'), 842);
+        animateCounter(document.getElementById('ratingCount'), 98);
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) startCounters();
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(counterSection);
+
+      setTimeout(() => {
+        const rect = counterSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight) startCounters();
+      }, 500);
+    })();
+  </script>
+</body>
+</html>
